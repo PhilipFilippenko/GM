@@ -1,15 +1,14 @@
-using System.Globalization;
 using Unity.Netcode;
 using Unity.Netcode.Components;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.UIElements;
 
 public class NVesselDriver : NetworkBehaviour
 {
     public float walkSpeed = 1.5f;
     public float runSpeed = 4.5f;
     public float sprintSpeed = 7f;
+    public NetworkObject ballPrefab;
 
     Animator animator;
     NetworkAnimator networkAnimator;
@@ -101,7 +100,72 @@ public class NVesselDriver : NetworkBehaviour
         if (Mouse.current.leftButton.wasPressedThisFrame && !attacking)
             networkAnimator.SetTrigger("Attack");
 
+        if (keyboard.eKey.wasPressedThisFrame)
+            PickUpRpc();
+
         if (keyboard.fKey.wasPressedThisFrame)
+        {
             networkAnimator.SetTrigger("Cast");
+            ThrowRpc();
+        }
+    }
+
+    [Rpc(SendTo.Server)]
+    void PickUpRpc()
+    {
+        if (FindHeldBall() != null) return;
+
+        NBall nearest = null;
+        float nearestDistance = 1.5f;
+        foreach (NBall ball in FindObjectsByType<NBall>())
+        {
+            if (ball.IsHeld()) continue;
+            float distance = Vector3.Distance(ball.transform.position, transform.position);
+            if (distance < nearestDistance)
+            {
+                nearest = ball;
+                nearestDistance = distance;
+            }
+        }
+
+        if (nearest == null)
+        {
+            NetworkObject spawned = Instantiate(ballPrefab, transform.position + Vector3.up, Quaternion.identity);
+            spawned.Spawn();
+            nearest = spawned.GetComponent<NBall>();
+        }
+
+        nearest.Hold(NetworkObjectId);
+    }
+
+    [Rpc(SendTo.Server)]
+    void ThrowRpc()
+    {
+        NBall ball = FindHeldBall();
+        if (ball == null) return;
+        ball.Launch(transform.forward * 10f + Vector3.up * 3f);
+    }
+
+    public void Hit()
+    {
+        if (!IsServer) return;
+
+        Vector3 center = transform.position + transform.forward + Vector3.up;
+        foreach (Collider hit in Physics.OverlapSphere(center, 1.2f))
+        {
+            NBall ball = hit.GetComponent<NBall>();
+            if (ball == null || ball.IsHeld()) continue;
+            ball.Launch(transform.forward * 8f + Vector3.up * 4f);
+        }
+    }
+
+    NBall FindHeldBall()
+    {
+        foreach (NBall ball in FindObjectsByType<NBall>())
+        {
+            if (ball.holderId.Value == NetworkObjectId)
+                return ball;
+        }
+        return null;
     }
 }
