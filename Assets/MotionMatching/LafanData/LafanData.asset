@@ -1,0 +1,185 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d0bb4b3a7b78d847be4e6490640196f, type: 3}
+  m_Name: LafanData
+  m_EditorClassIdentifier: 
+  AnimationDatas:
+  - {fileID: 11400000, guid: e4ec9268d6a83e141bc3a52885cfbd08, type: 2}
+  - {fileID: 11400000, guid: b9932572ce819084c9cd53e4d6a7d253, type: 2}
+  - {fileID: 11400000, guid: 53a9d1fc781a546469572022a4acb128, type: 2}
+  - {fileID: 11400000, guid: 49fff6c1bb4e16041baacfd25f9c8a3e, type: 2}
+  AnimationDataTPose: {fileID: 11400000, guid: e4ec9268d6a83e141bc3a52885cfbd08, type: 2}
+  HipsForwardLocalVector:
+    x: -0.010625867
+    y: 0.99775976
+    z: -0.06605026
+  HipsUpLocalVector:
+    x: 0.9999133
+    y: 0.011116207
+    z: 0.0070614517
+  ContactVelocityThreshold: 0.15
+  SkeletonToMecanim:
+  - Name: Hips
+    MecanimBone: 0
+  - Name: LeftUpLeg
+    MecanimBone: 1
+  - Name: LeftLeg
+    MecanimBone: 3
+  - Name: LeftFoot
+    MecanimBone: 5
+  - Name: LeftToe
+    MecanimBone: 19
+  - Name: RightUpLeg
+    MecanimBone: 2
+  - Name: RightLeg
+    MecanimBone: 4
+  - Name: RightFoot
+    MecanimBone: 6
+  - Name: RightToe
+    MecanimBone: 20
+  - Name: Spine
+    MecanimBone: 7
+  - Name: Spine1
+    MecanimBone: 8
+  - Name: Spine2
+    MecanimBone: 54
+  - Name: Neck
+    MecanimBone: 9
+  - Name: Head
+    MecanimBone: 10
+  - Name: LeftShoulder
+    MecanimBone: 11
+  - Name: LeftArm
+    MecanimBone: 13
+  - Name: LeftForeArm
+    MecanimBone: 15
+  - Name: LeftHand
+    MecanimBone: 17
+  - Name: RightShoulder
+    MecanimBone: 12
+  - Name: RightArm
+    MecanimBone: 14
+  - Name: RightForeArm
+    MecanimBone: 16
+  - Name: RightHand
+    MecanimBone: 18
+  TrajectoryFeatures:
+  - Name: FuturePosition
+    FeatureType: 0
+    FramesPrediction: 0a000000140000001e000000
+    SimulationBone: 1
+    Bone: 0
+    ZeroX: 0
+    ZeroY: 1
+    ZeroZ: 0
+    FeatureExtractor: {fileID: 0}
+    IsMainPositionFeature: 1
+  - Name: FutureDirection
+    FeatureType: 1
+    FramesPrediction: 0a000000140000001e000000
+    SimulationBone: 1
+    Bone: 0
+    ZeroX: 0
+    ZeroY: 1
+    ZeroZ: 0
+    FeatureExtractor: {fileID: 0}
+    IsMainPositionFeature: 0
+  PoseFeatures:
+  - Name: LeftFootPosition
+    FeatureType: 0
+    Bone: 5
+  - Name: LeftFootVelocity
+    FeatureType: 1
+    Bone: 5
+  - Name: RightFootPosition
+    FeatureType: 0
+    Bone: 6
+  - Name: RightFootVelocity
+    FeatureType: 1
+    Bone: 6
+  - Name: HipsVelocity
+    FeatureType: 1
+    Bone: 0
+  EnvironmentFeatures: []
+  JointsLocalForward:
+  - x: 0
+    y: 0
+    z: 1
+  - x: 0
+    y: 0.11043152
+    z: -0.9938837
+  - x: 0
+    y: 0
+    z: -1
+  - x: 0
+    y: -0.10151368
+    z: -0.9948341
+  - x: 0
+    y: -0.1016163
+    z: -0.9948237
+  - x: 0
+    y: 0.000000007450581
+    z: -1
+  - x: 0
+    y: 0.21831731
+    z: -0.9758778
+  - x: 0
+    y: 0.058722094
+    z: -0.9982744
+  - x: 0
+    y: 0.000000007450581
+    z: -1
+  - x: -0.99999994
+    y: 4.440892e-16
+    z: -0.000000059604645
+  - x: -0.99918795
+    y: 3.1544536e-10
+    z: 0.040289782
+  - x: -0.99999994
+    y: 4.440892e-16
+    z: -0.000000059604645
+  - x: 0
+    y: 0.000000007450581
+    z: -1
+  - x: 0.99999994
+    y: -4.440892e-16
+    z: 0.000000059604645
+  - x: 0.99918795
+    y: 3.1544445e-10
+    z: 0.0402899
+  - x: 0.99999994
+    y: -4.440892e-16
+    z: 0.000000059604645
+  - x: 0
+    y: 0.04796392
+    z: -0.9988491
+  - x: 0
+    y: 0.08057766
+    z: -0.9967483
+  - x: 0
+    y: -0.000000014901161
+    z: -1
+  - x: 0
+    y: -0.000000014901161
+    z: -1
+  - x: 0
+    y: 0.04802144
+    z: -0.9988463
+  - x: 0
+    y: 0.08121233
+    z: -0.9966968
+  - x: 0
+    y: -0.000000014901161
+    z: -1
+  - x: 0
+    y: -0.000000014901161
+    z: -1
