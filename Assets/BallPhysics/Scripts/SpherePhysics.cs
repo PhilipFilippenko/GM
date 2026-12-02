@@ -5,6 +5,7 @@ public class SpherePhysics : MonoBehaviour, ICollidable
     // coefficient of restitution, 1 = perfect bounce
     public float CoR = 0.8f;
     public float friction = 1.5f;
+    public float mass = 1f;
     public Vector3 velocity;
 
     public SpherePhysics lastTouched;
@@ -105,9 +106,11 @@ public class SpherePhysics : MonoBehaviour, ICollidable
             float overlap = -DistanceToSphere(transform.position, ball.transform.position, ball);
             if (overlap > 0)
             {
+                // the lighter ball moves more
                 Vector3 n = (ball.transform.position - transform.position).normalized;
-                transform.position -= n * overlap / 2f;
-                ball.transform.position += n * overlap / 2f;
+                float share = ball.mass / (mass + ball.mass);
+                transform.position -= n * overlap * share;
+                ball.transform.position += n * overlap * (1 - share);
             }
         }
     }
@@ -122,11 +125,11 @@ public class SpherePhysics : MonoBehaviour, ICollidable
         Vector3 v1 = oldVelocity + gravity * t;
         Vector3 v2 = ball.oldVelocity + gravity * t;
 
-        // same mass, so they swap speed along the line between them
+        // impulse along the line between them, the heavier ball changes speed less
         Vector3 n = (p2 - p1).normalized;
-        float push = (1 + CoR) / 2f * Vector3.Dot(v1 - v2, n);
-        v1 -= push * n;
-        v2 += push * n;
+        float impulse = (1 + CoR) * Vector3.Dot(v1 - v2, n) / (1 / mass + 1 / ball.mass);
+        v1 -= impulse / mass * n;
+        v2 += impulse / ball.mass * n;
 
         FinishFrame(p1, v1, t);
         ball.FinishFrame(p2, v2, t);

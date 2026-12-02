@@ -11,6 +11,8 @@ public class BallGame : MonoBehaviour
     public float shotSpeed = 14f;
     public float shotLifeTime = 6f;
     public int maxShots = 8;
+    public float minSize = 0.6f;
+    public float maxSize = 1.6f;
 
     int shots;
     int knocked;
@@ -20,7 +22,14 @@ public class BallGame : MonoBehaviour
     {
         isKnocked = new bool[targets.Length];
         foreach (SpherePhysics target in targets)
+        {
             target.GetComponent<Renderer>().material.color = Color.red;
+
+            // bigger balls are heavier: mass grows with volume, a size 1 ball weighs 1
+            float size = Random.Range(minSize, maxSize);
+            target.transform.localScale = Vector3.one * size;
+            target.mass = size * size * size;
+        }
     }
 
     void Update()
